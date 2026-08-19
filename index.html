@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ragiono. — Tu hai l’idea. Il team ce l’hai già.</title>
+    <title>Ragiono. — Il tuo prodotto ha già un team</title>
     <meta name="description" content="Ragiono. Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono il software.">
     <meta property="og:title" content="Ragiono. — Il tuo prodotto ha già un team">
     <meta property="og:description" content="Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono.">
@@ -105,30 +105,38 @@
             line-height: 1.25;
             margin-bottom: 0.8rem;
         }
-        .journey {
+        .team {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.75rem 0.5rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.15rem 1.85rem;
             margin: 0 0 2.25rem;
-            padding: 1.15rem 0.5rem 0;
+            padding: 1.6rem 0 0;
             border-top: 1px solid var(--line);
             list-style: none;
+            text-align: left;
         }
-        .journey li {
+        .team li {
             display: grid;
-            gap: 0.2rem;
+            gap: 0.1rem;
         }
-        .journey .kicker {
+        .team .n {
             color: var(--accent);
-            font-size: 0.72rem;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            font-size: 0.7rem;
             font-weight: 700;
+            letter-spacing: 0.14em;
         }
-        .journey .role {
-            font-size: 0.92rem;
+        .team .role {
+            font-family: 'Fraunces', Georgia, serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
             color: var(--ink);
-            font-weight: 600;
+        }
+        .team .says {
+            font-size: 0.94rem;
+            color: var(--muted);
+            line-height: 1.45;
+            font-style: italic;
         }
         .soon {
             font-size: 1rem;
@@ -151,10 +159,9 @@
         a:hover { text-decoration: underline; }
         [hidden] { display: none !important; }
         @media (max-width: 640px) {
-            .journey {
-                grid-template-columns: 1fr 1fr;
-                text-align: left;
-                padding-left: 0.35rem;
+            .team {
+                grid-template-columns: 1fr;
+                gap: 1rem;
             }
         }
     </style>
@@ -169,46 +176,54 @@
         <h1>Ragiono<span class="dot">.</span></h1>
 
         <div data-lang-panel="it">
-            <p class="lede"><span class="open">Il tuo prodotto ha già un team.</span> Un analista che ti ascolta, un architetto che decide, un progettista che disegna la soluzione, un coding agent che la scrive. Quattro agenti al lavoro sulla tua idea: prima ragionano, poi costruiscono.</p>
-            <ol class="journey">
+            <p class="lede"><span class="open">Il tuo prodotto ha già un team.</span> Racconti la tua idea una volta. Al resto pensano quattro agenti, ognuno con il suo mestiere: prima ragionano, poi costruiscono.</p>
+            <ol class="team">
                 <li>
-                    <span class="kicker">Intervista</span>
+                    <span class="n">01</span>
                     <span class="role">Analista</span>
+                    <span class="says">«Ti ascolto e trasformo il bisogno in requisiti chiari.»</span>
                 </li>
                 <li>
-                    <span class="kicker">Architettura</span>
+                    <span class="n">02</span>
                     <span class="role">Architetto</span>
+                    <span class="says">«Scelgo lo stack, disegno i componenti e ti spiego perché.»</span>
                 </li>
                 <li>
-                    <span class="kicker">Progetto</span>
+                    <span class="n">03</span>
                     <span class="role">Progettista</span>
+                    <span class="says">«Definisco contratti, sequenze e i pattern della soluzione.»</span>
                 </li>
                 <li>
-                    <span class="kicker">Generazione</span>
+                    <span class="n">04</span>
                     <span class="role">Coding agent</span>
+                    <span class="says">«Scrivo il software, una funzionalità alla volta.»</span>
                 </li>
             </ol>
             <p class="soon">In arrivo.</p>
         </div>
 
         <div data-lang-panel="en" hidden>
-            <p class="lede"><span class="open">Your product already has a team.</span> An analyst who listens, an architect who decides, a designer who shapes the solution, a coding agent who writes it. Four agents at work on your idea: they reason first, then they build.</p>
-            <ol class="journey">
+            <p class="lede"><span class="open">Your product already has a team.</span> You tell your idea once. Four agents take it from there, each with its own craft: they reason first, then they build.</p>
+            <ol class="team">
                 <li>
-                    <span class="kicker">Interview</span>
+                    <span class="n">01</span>
                     <span class="role">Analyst</span>
+                    <span class="says">“I listen to you and turn the need into clear requirements.”</span>
                 </li>
                 <li>
-                    <span class="kicker">Architecture</span>
+                    <span class="n">02</span>
                     <span class="role">Architect</span>
+                    <span class="says">“I pick the stack, draw the components and tell you why.”</span>
                 </li>
                 <li>
-                    <span class="kicker">Design</span>
+                    <span class="n">03</span>
                     <span class="role">Designer</span>
+                    <span class="says">“I set the contracts, the sequences and the patterns.”</span>
                 </li>
                 <li>
-                    <span class="kicker">Generation</span>
+                    <span class="n">04</span>
                     <span class="role">Coding agent</span>
+                    <span class="says">“I write the software, one feature at a time.”</span>
                 </li>
             </ol>
             <p class="soon">Coming soon.</p>
