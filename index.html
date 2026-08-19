@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ragiono. — Reasoning-first software architecture</title>
-    <meta name="description" content="Ragiono. Descrivi cosa deve fare il prodotto: un analista, un architetto, un progettista e un coding agent lo trasformano in software. Prima l’architettura, poi il codice.">
-    <meta property="og:title" content="Ragiono.">
-    <meta property="og:description" content="Reasoning-first software architecture. You describe the product; Ragiono reasons, then builds.">
+    <title>Ragiono. — Il tuo prodotto ha già un team</title>
+    <meta name="description" content="Ragiono. Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono il software.">
+    <meta property="og:title" content="Ragiono. — Il tuo prodotto ha già un team">
+    <meta property="og:description" content="Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ragiono.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,26 +79,13 @@
         }
         h1 {
             font-family: 'Fraunces', Georgia, serif;
-            font-size: clamp(2.6rem, 9vw, 5.2rem);
-            font-weight: 500;
-            letter-spacing: -0.045em;
-            line-height: 1;
+            font-size: clamp(2.8rem, 7vw, 4.2rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 0.95;
             color: var(--ink);
-            margin-bottom: 1.35rem;
+            margin: 0 0 1.35rem;
             white-space: nowrap;
-        }
-        .i { position: relative; }
-        .i::after {
-            content: '';
-            position: absolute;
-            left: 50%;
-            top: 0.04em;
-            width: 0.175em;
-            height: 0.175em;
-            border-radius: 50%;
-            background: var(--accent);
-            transform: translateX(-48%);
-            pointer-events: none;
         }
         .dot { color: var(--accent); }
         .lede {
@@ -110,10 +97,13 @@
         }
         .lede .open {
             display: block;
+            font-family: 'Fraunces', Georgia, serif;
             color: var(--ink);
-            font-size: 1.18rem;
-            line-height: 1.45;
-            margin-bottom: 0.7rem;
+            font-size: clamp(1.4rem, 3.4vw, 1.85rem);
+            font-weight: 500;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+            margin-bottom: 0.8rem;
         }
         .journey {
             display: grid;
@@ -176,10 +166,10 @@
     </div>
 
     <div class="container">
-        <h1>Rag<span class="i">i</span>ono<span class="dot">.</span></h1>
+        <h1>Ragiono<span class="dot">.</span></h1>
 
         <div data-lang-panel="it">
-            <p class="lede"><span class="open">Descrivi cosa deve fare il prodotto.</span> Un analista, un architetto, un progettista e un coding agent lo trasformano in software: prima i requisiti e l’architettura, poi il codice — non una chat che patcha a caso.</p>
+            <p class="lede"><span class="open">Il tuo prodotto ha già un team.</span> Un analista che ti ascolta, un architetto che decide, un progettista che disegna la soluzione, un coding agent che la scrive. Quattro agenti al lavoro sulla tua idea: prima ragionano, poi costruiscono.</p>
             <ol class="journey">
                 <li>
                     <span class="kicker">Intervista</span>
@@ -202,7 +192,7 @@
         </div>
 
         <div data-lang-panel="en" hidden>
-            <p class="lede"><span class="open">You describe what the product must do.</span> An analyst, an architect, a designer, and a coding agent turn that need into software: requirements and architecture first, then code — not a chat that patches at random.</p>
+            <p class="lede"><span class="open">Your product already has a team.</span> An analyst who listens, an architect who decides, a designer who shapes the solution, a coding agent who writes it. Four agents at work on your idea: they reason first, then they build.</p>
             <ol class="journey">
                 <li>
                     <span class="kicker">Interview</span>
