@@ -1,24 +1,59 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="glaze">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ragiono. — Il tuo prodotto ha già un team</title>
-    <meta name="description" content="Ragiono. Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono il software.">
-    <meta property="og:title" content="Ragiono. — Il tuo prodotto ha già un team">
-    <meta property="og:description" content="Un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea: prima ragionano, poi costruiscono.">
+    <title>Ragiono. — Tu hai l’idea. Il team ce l’hai già.</title>
+    <meta name="description" content="Ragiono. Tu hai l’idea, il team ce l’hai già: un analista, un architetto, un progettista e un coding agent al lavoro sulla tua idea. Prima ragionano, poi costruiscono.">
+    <meta property="og:title" content="Ragiono. — Tu hai l’idea. Il team ce l’hai già.">
+    <meta property="og:description" content="Raccontala una volta. Al resto pensano quattro agenti, ognuno con il suo mestiere: prima ragionano, poi costruiscono.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ragiono.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --ink: #141a18;
+        :root,
+        html[data-theme='glaze'] {
+            --ink: #162422;
             --paper: #ffffff;
+            --muted: #5c6b67;
+            --accent: #3a9a88;
+            --accent-rgb: 58, 154, 136;
+            --paper-tint: #f3fbf8;
+            --line: rgba(22, 36, 34, 0.12);
+        }
+        html[data-theme='bosco'] {
+            --ink: #141a18;
             --muted: #5a635c;
             --accent: #0b5c4d;
+            --accent-rgb: 11, 92, 77;
+            --paper-tint: #f4fbf8;
             --line: rgba(20, 26, 24, 0.12);
+        }
+        html[data-theme='lavanda'] {
+            --ink: #1c1a28;
+            --muted: #5f5b72;
+            --accent: #6a62b8;
+            --accent-rgb: 106, 98, 184;
+            --paper-tint: #f6f4fd;
+            --line: rgba(28, 26, 40, 0.12);
+        }
+        html[data-theme='pesca'] {
+            --ink: #2a1c18;
+            --muted: #6d5c57;
+            --accent: #c56a58;
+            --accent-rgb: 197, 106, 88;
+            --paper-tint: #fdf6f3;
+            --line: rgba(42, 28, 24, 0.12);
+        }
+        html[data-theme='cielo'] {
+            --ink: #17232c;
+            --muted: #5a6872;
+            --accent: #3d7ea6;
+            --accent-rgb: 61, 126, 166;
+            --paper-tint: #f3f8fc;
+            --line: rgba(23, 35, 44, 0.12);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html, body {
@@ -34,23 +69,60 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 2.5rem 1.25rem 3rem;
-            background:
-                radial-gradient(ellipse 90% 55% at 0% 0%, rgba(11, 92, 77, 0.22), transparent 58%),
-                radial-gradient(ellipse 70% 50% at 100% 0%, rgba(11, 92, 77, 0.1), transparent 55%),
-                linear-gradient(160deg, #ffffff 0%, #f4fbf8 55%, #ffffff 100%);
+            padding: 4.5rem 1.25rem 3rem;
+            position: relative;
         }
-        .lang {
+        .atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(ellipse 90% 55% at 0% -8%, rgba(var(--accent-rgb), 0.3), transparent 58%),
+                radial-gradient(ellipse 45% 35% at 18% 6%, rgba(255, 255, 255, 0.72), transparent 62%),
+                radial-gradient(ellipse 70% 50% at 100% 0%, rgba(var(--accent-rgb), 0.12), transparent 55%),
+                linear-gradient(160deg, #ffffff 0%, var(--paper-tint) 55%, #ffffff 100%);
+        }
+        .bar {
             position: absolute;
             top: 1.15rem;
             right: clamp(1.25rem, 4vw, 2.5rem);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .themes,
+        .lang {
             display: inline-flex;
             align-items: center;
-            gap: 0.15rem;
-            padding: 0.1rem;
+            gap: 0.28rem;
+            padding: 0.18rem 0.28rem;
             border: 1px solid var(--line);
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.65);
+        }
+        .lang {
+            gap: 0.15rem;
+            padding: 0.1rem;
+        }
+        .theme-dot {
+            width: 0.92rem;
+            height: 0.92rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            background:
+                linear-gradient(145deg, rgba(255, 255, 255, 0.55), transparent 46%),
+                var(--swatch, var(--accent));
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            cursor: pointer;
+            padding: 0;
+        }
+        .theme-dot.active {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
         }
         .lang button {
             border: none;
@@ -69,6 +141,8 @@
             color: #fff;
         }
         .container {
+            position: relative;
+            z-index: 1;
             max-width: 40rem;
             text-align: center;
             animation: rise 0.7s ease both;
@@ -115,10 +189,7 @@
             list-style: none;
             text-align: left;
         }
-        .team li {
-            display: grid;
-            gap: 0.1rem;
-        }
+        .team li { display: grid; gap: 0.1rem; }
         .team .n {
             color: var(--accent);
             font-size: 0.7rem;
@@ -167,16 +238,26 @@
     </style>
 </head>
 <body>
-    <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="it" class="active">IT</button>
-        <button type="button" data-lang="en">EN</button>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="bar">
+        <div class="themes" role="group" aria-label="Aspetto">
+            <button type="button" class="theme-dot" data-theme="glaze" style="--swatch:#3a9a88" data-label-it="Celadon" data-label-en="Celadon"></button>
+            <button type="button" class="theme-dot" data-theme="bosco" style="--swatch:#0b5c4d" data-label-it="Bosco" data-label-en="Forest"></button>
+            <button type="button" class="theme-dot" data-theme="lavanda" style="--swatch:#6a62b8" data-label-it="Lavanda" data-label-en="Lilac"></button>
+            <button type="button" class="theme-dot" data-theme="pesca" style="--swatch:#c56a58" data-label-it="Pesca" data-label-en="Peach"></button>
+            <button type="button" class="theme-dot" data-theme="cielo" style="--swatch:#3d7ea6" data-label-it="Cielo" data-label-en="Sky"></button>
+        </div>
+        <div class="lang" role="group" aria-label="Language">
+            <button type="button" data-lang="it" class="active">IT</button>
+            <button type="button" data-lang="en">EN</button>
+        </div>
     </div>
 
     <div class="container">
         <h1>Ragiono<span class="dot">.</span></h1>
 
         <div data-lang-panel="it">
-            <p class="lede"><span class="open">Il tuo prodotto ha già un team.</span> Racconti la tua idea una volta. Al resto pensano quattro agenti, ognuno con il suo mestiere: prima ragionano, poi costruiscono.</p>
+            <p class="lede"><span class="open">Tu hai l’idea. Il team ce l’hai già.</span> Raccontala una volta. Al resto pensano quattro agenti, ognuno con il suo mestiere: prima ragionano, poi costruiscono.</p>
             <ol class="team">
                 <li>
                     <span class="n">01</span>
@@ -203,7 +284,7 @@
         </div>
 
         <div data-lang-panel="en" hidden>
-            <p class="lede"><span class="open">Your product already has a team.</span> You tell your idea once. Four agents take it from there, each with its own craft: they reason first, then they build.</p>
+            <p class="lede"><span class="open">You have the idea. The team is already yours.</span> Tell it once. Four agents take it from there, each with its own craft: they reason first, then they build.</p>
             <ol class="team">
                 <li>
                     <span class="n">01</span>
@@ -236,22 +317,65 @@
 
     <script>
         (function () {
-            var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang [data-lang]'));
+            var THEME_KEY = 'ragiono.theme';
+            var THEMES = ['glaze', 'bosco', 'lavanda', 'pesca', 'cielo'];
+            var themeButtons = Array.prototype.slice.call(document.querySelectorAll('.theme-dot'));
+            var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang [data-lang]'));
             var panels = Array.prototype.slice.call(document.querySelectorAll('[data-lang-panel]'));
+            var themeGroup = document.querySelector('.themes');
+
+            function currentLang() {
+                return document.documentElement.lang === 'en' ? 'en' : 'it';
+            }
+
+            function labelThemeButtons() {
+                var lang = currentLang();
+                themeButtons.forEach(function (btn) {
+                    var label = btn.getAttribute(lang === 'en' ? 'data-label-en' : 'data-label-it');
+                    btn.setAttribute('aria-label', label);
+                    btn.setAttribute('title', label);
+                });
+                if (themeGroup) {
+                    themeGroup.setAttribute('aria-label', lang === 'en' ? 'Appearance' : 'Aspetto');
+                }
+            }
+
+            function setTheme(id, persist) {
+                var next = THEMES.indexOf(id) >= 0 ? id : 'glaze';
+                document.documentElement.setAttribute('data-theme', next);
+                themeButtons.forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-theme') === next);
+                });
+                if (persist) {
+                    try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* ignore */ }
+                }
+            }
+
             function setLang(lang) {
                 document.documentElement.lang = lang;
-                buttons.forEach(function (btn) {
+                langButtons.forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
                 });
                 panels.forEach(function (panel) {
                     panel.hidden = panel.getAttribute('data-lang-panel') !== lang;
                 });
+                labelThemeButtons();
             }
-            buttons.forEach(function (btn) {
+
+            themeButtons.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    setTheme(btn.getAttribute('data-theme'), true);
+                });
+            });
+            langButtons.forEach(function (btn) {
                 btn.addEventListener('click', function () {
                     setLang(btn.getAttribute('data-lang'));
                 });
             });
+
+            var saved = '';
+            try { saved = (localStorage.getItem(THEME_KEY) || '').trim(); } catch (e) { saved = ''; }
+            setTheme(saved, false);
             setLang((navigator.language || 'it').toLowerCase().indexOf('it') === 0 ? 'it' : 'en');
         })();
     </script>
